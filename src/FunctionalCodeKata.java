@@ -24,7 +24,7 @@ public class FunctionalCodeKata {
         Greeting djGreet = djGreeting.apply("dj");
         System.out.println(djGreet.getName());
 
-        String[] names = {"test","dj","alpa"};
+        String[] names = {"test","dj","alp"};
         Arrays.sort(names, String::compareToIgnoreCase);
     }
 }
