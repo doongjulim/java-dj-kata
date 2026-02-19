@@ -1,29 +1,30 @@
-import java.util.Arrays;
+import java.util.*;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
+import java.util.stream.Collectors;
 
 public class Main {
     public static void main(String[] args) {
-        Function<Integer, String> inToString = (i) -> "number";
+        List<String> names = new ArrayList<>();
+        names.add("dj");
+        names.add("whiteship");
+        names.add("toby");
+        names.add("foo");
 
-        Greeting greeting = new Greeting();
-        greeting.hello("");
+        names.forEach(System.out::println);
 
-        Supplier<Greeting> newGreeting = Greeting::new;
+        Spliterator<String> spliterator = names.spliterator();
+        Spliterator<String> spliterator1 = spliterator.trySplit();
+        while (spliterator.tryAdvance(System.out::println));
+        System.out.println("=========================");
+        while (spliterator1.tryAdvance(System.out::println));
 
-        Greeting testGreeting = newGreeting.get();
+        names.removeIf(s -> s.startsWith("k"));
+        names.forEach(System.out::println);
 
 
-        UnaryOperator<String> hi = Greeting::hi;
-        hi.apply("이름");
-
-
-        Function<String, Greeting> djGreeting = Greeting::new;
-        Greeting djGreet = djGreeting.apply("dj");
-        System.out.println(djGreet.getName());
-
-        String[] names = {"test","dj","alpa"};
-        Arrays.sort(names, String::compareToIgnoreCase);
+        Comparator<String> comparatorToIgnoreCase = String::compareToIgnoreCase;
+        names.sort(comparatorToIgnoreCase.reversed());
     }
 }
