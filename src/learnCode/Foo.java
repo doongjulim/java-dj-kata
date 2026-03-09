@@ -1,3 +1,5 @@
+package learnCode;
+
 public interface Foo {
 
     void printName();

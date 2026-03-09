@@ -1,3 +1,5 @@
+package learnCode;
+
 public class Greeting {
 
     private String name;

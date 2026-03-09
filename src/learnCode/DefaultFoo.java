@@ -1,3 +1,5 @@
+package learnCode;
+
 public class DefaultFoo implements Foo{
 
     String name;
